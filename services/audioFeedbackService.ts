@@ -56,9 +56,26 @@ export class AudioFeedbackService {
     }
 
     this.playWebNotes([
-      { freq: 659.25, startSec: 0, durationSec: 0.45, volume: 0.25 },
-      { freq: 440.0, startSec: 0.18, durationSec: 0.75, volume: 0.28 },
-      { freq: 220.0, startSec: 0.18, durationSec: 0.75, volume: 0.18, wave: 'triangle' },
+      { freq: 659.25, startSec: 0.0, durationSec: 0.38, volume: 0.45 },
+      { freq: 1318.51, startSec: 0.0, durationSec: 0.26, volume: 0.18 },
+      { freq: 440.0, startSec: 0.16, durationSec: 0.62, volume: 0.48 },
+      { freq: 220.0, startSec: 0.16, durationSec: 0.62, volume: 0.26, wave: 'triangle' },
+      { freq: 659.25, startSec: 0.95, durationSec: 0.38, volume: 0.45 },
+      { freq: 1318.51, startSec: 0.95, durationSec: 0.26, volume: 0.18 },
+      { freq: 440.0, startSec: 1.11, durationSec: 0.62, volume: 0.48 },
+      { freq: 220.0, startSec: 1.11, durationSec: 0.62, volume: 0.26, wave: 'triangle' },
+      { freq: 659.25, startSec: 1.9, durationSec: 0.38, volume: 0.45 },
+      { freq: 1318.51, startSec: 1.9, durationSec: 0.26, volume: 0.18 },
+      { freq: 440.0, startSec: 2.06, durationSec: 0.62, volume: 0.48 },
+      { freq: 220.0, startSec: 2.06, durationSec: 0.62, volume: 0.26, wave: 'triangle' },
+      { freq: 659.25, startSec: 2.85, durationSec: 0.38, volume: 0.45 },
+      { freq: 1318.51, startSec: 2.85, durationSec: 0.26, volume: 0.18 },
+      { freq: 440.0, startSec: 3.01, durationSec: 0.62, volume: 0.48 },
+      { freq: 220.0, startSec: 3.01, durationSec: 0.62, volume: 0.26, wave: 'triangle' },
+      { freq: 659.25, startSec: 3.8, durationSec: 0.42, volume: 0.45 },
+      { freq: 1318.51, startSec: 3.8, durationSec: 0.3, volume: 0.18 },
+      { freq: 440.0, startSec: 3.96, durationSec: 1.04, volume: 0.5 },
+      { freq: 220.0, startSec: 3.96, durationSec: 1.04, volume: 0.28, wave: 'triangle' },
     ]);
   }
 
@@ -75,9 +92,26 @@ export class AudioFeedbackService {
     }
 
     this.playWebNotes([
-      { freq: 587.33, startSec: 0, durationSec: 0.22, volume: 0.25 },
-      { freq: 739.99, startSec: 0.12, durationSec: 0.25, volume: 0.28 },
-      { freq: 880.0, startSec: 0.24, durationSec: 0.5, volume: 0.32 },
+      { freq: 587.33, startSec: 0.0, durationSec: 0.2, volume: 0.42 },
+      { freq: 739.99, startSec: 0.09, durationSec: 0.22, volume: 0.45 },
+      { freq: 880.0, startSec: 0.18, durationSec: 0.25, volume: 0.48 },
+      { freq: 1174.66, startSec: 0.27, durationSec: 0.5, volume: 0.44 },
+      { freq: 587.33, startSec: 0.95, durationSec: 0.2, volume: 0.42 },
+      { freq: 739.99, startSec: 1.04, durationSec: 0.22, volume: 0.45 },
+      { freq: 880.0, startSec: 1.13, durationSec: 0.25, volume: 0.48 },
+      { freq: 1174.66, startSec: 1.22, durationSec: 0.5, volume: 0.44 },
+      { freq: 587.33, startSec: 1.9, durationSec: 0.2, volume: 0.42 },
+      { freq: 739.99, startSec: 1.99, durationSec: 0.22, volume: 0.45 },
+      { freq: 880.0, startSec: 2.08, durationSec: 0.25, volume: 0.48 },
+      { freq: 1174.66, startSec: 2.17, durationSec: 0.5, volume: 0.44 },
+      { freq: 587.33, startSec: 2.85, durationSec: 0.2, volume: 0.42 },
+      { freq: 739.99, startSec: 2.94, durationSec: 0.22, volume: 0.45 },
+      { freq: 880.0, startSec: 3.03, durationSec: 0.25, volume: 0.48 },
+      { freq: 1174.66, startSec: 3.12, durationSec: 0.5, volume: 0.44 },
+      { freq: 587.33, startSec: 3.8, durationSec: 0.2, volume: 0.42 },
+      { freq: 739.99, startSec: 3.89, durationSec: 0.22, volume: 0.45 },
+      { freq: 880.0, startSec: 3.98, durationSec: 0.28, volume: 0.48 },
+      { freq: 1174.66, startSec: 4.07, durationSec: 0.93, volume: 0.48 },
     ]);
   }
 
@@ -104,11 +138,31 @@ export class AudioFeedbackService {
     }
 
     this.playWebNotes([
-      { freq: 523.25, startSec: 0, durationSec: 0.3, volume: 0.24 },
-      { freq: 659.25, startSec: 0.14, durationSec: 0.3, volume: 0.24 },
-      { freq: 783.99, startSec: 0.28, durationSec: 0.35, volume: 0.26 },
-      { freq: 1046.5, startSec: 0.42, durationSec: 0.8, volume: 0.32 },
-      { freq: 261.63, startSec: 0.42, durationSec: 0.8, volume: 0.2, wave: 'triangle' },
+      { freq: 523.25, startSec: 0.0, durationSec: 0.2, volume: 0.4 },
+      { freq: 659.25, startSec: 0.09, durationSec: 0.2, volume: 0.42 },
+      { freq: 783.99, startSec: 0.18, durationSec: 0.24, volume: 0.45 },
+      { freq: 1046.5, startSec: 0.27, durationSec: 0.5, volume: 0.48 },
+      { freq: 261.63, startSec: 0.27, durationSec: 0.5, volume: 0.26, wave: 'triangle' },
+      { freq: 523.25, startSec: 0.95, durationSec: 0.2, volume: 0.4 },
+      { freq: 659.25, startSec: 1.04, durationSec: 0.2, volume: 0.42 },
+      { freq: 783.99, startSec: 1.13, durationSec: 0.24, volume: 0.45 },
+      { freq: 1046.5, startSec: 1.22, durationSec: 0.5, volume: 0.48 },
+      { freq: 261.63, startSec: 1.22, durationSec: 0.5, volume: 0.26, wave: 'triangle' },
+      { freq: 523.25, startSec: 1.9, durationSec: 0.2, volume: 0.4 },
+      { freq: 659.25, startSec: 1.99, durationSec: 0.2, volume: 0.42 },
+      { freq: 783.99, startSec: 2.08, durationSec: 0.24, volume: 0.45 },
+      { freq: 1046.5, startSec: 2.17, durationSec: 0.5, volume: 0.48 },
+      { freq: 261.63, startSec: 2.17, durationSec: 0.5, volume: 0.26, wave: 'triangle' },
+      { freq: 523.25, startSec: 2.85, durationSec: 0.2, volume: 0.4 },
+      { freq: 659.25, startSec: 2.94, durationSec: 0.2, volume: 0.42 },
+      { freq: 783.99, startSec: 3.03, durationSec: 0.24, volume: 0.45 },
+      { freq: 1046.5, startSec: 3.12, durationSec: 0.5, volume: 0.48 },
+      { freq: 261.63, startSec: 3.12, durationSec: 0.5, volume: 0.26, wave: 'triangle' },
+      { freq: 523.25, startSec: 3.8, durationSec: 0.2, volume: 0.4 },
+      { freq: 659.25, startSec: 3.89, durationSec: 0.2, volume: 0.42 },
+      { freq: 783.99, startSec: 3.98, durationSec: 0.26, volume: 0.45 },
+      { freq: 1046.5, startSec: 4.07, durationSec: 0.93, volume: 0.5 },
+      { freq: 261.63, startSec: 4.07, durationSec: 0.93, volume: 0.28, wave: 'triangle' },
     ]);
   }
 

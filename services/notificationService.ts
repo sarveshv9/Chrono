@@ -43,6 +43,7 @@ interface PomodoroNotificationNativeModule {
   cancelOngoing: () => void;
   showCompletionAlarm: (completedType: string, stageName: string, nextStageName: string) => void;
   showCycleCompletionAlarm: (sessionCount: number) => void;
+  consumeNativeCompletion?: (targetEndTime: number) => boolean;
 }
 
 const nativeModule: PomodoroNotificationNativeModule | undefined =
@@ -187,6 +188,16 @@ export class NotificationService {
       nativeModule.showCycleCompletionAlarm(sessionCount);
     } catch (err) {
       console.warn('Failed to display cycle completion alarm:', err);
+    }
+  }
+
+  static consumeNativeCompletion(targetEndTime: number): boolean {
+    if (Platform.OS !== 'android' || !nativeModule?.consumeNativeCompletion) return false;
+
+    try {
+      return Boolean(nativeModule.consumeNativeCompletion(targetEndTime));
+    } catch {
+      return false;
     }
   }
 }

@@ -445,13 +445,8 @@ export const useTimerStore = create<TimerState>((set, get) => {
       let nextIndex = currentBlockIndex + 1;
       if (nextIndex >= activeBlocks.length) {
         // Entire cycle is finished!
-        const focusCount = activeBlocks.filter((b) => b.type === 'focus').length;
         HapticService.celebration();
         AudioFeedbackService.playCycleCompleteSound();
-
-        if (plan.notifyOnEnd) {
-          NotificationService.showCycleCompletionAlarm(focusCount);
-        }
 
         set({
           status: 'completed',
@@ -479,12 +474,6 @@ export const useTimerStore = create<TimerState>((set, get) => {
       HapticService.stageComplete();
       AudioFeedbackService.playStageCompleteSound(currentBlock?.type);
 
-      if (plan.notifyOnEnd) {
-        const currentLabel = currentBlock?.type === 'focus' ? 'Focus Session' : currentBlock?.type === 'long' ? 'Long Break' : 'Break';
-        const nextLabel = nextBlock?.type === 'focus' ? 'Focus Session' : nextBlock?.type === 'long' ? 'Long Break' : 'Break';
-        NotificationService.showCompletionAlarm(currentBlock?.type || 'focus', currentLabel, nextLabel);
-      }
-
       syncSurfaces();
       persist();
 
@@ -507,6 +496,7 @@ export const useTimerStore = create<TimerState>((set, get) => {
       const remainingMs = Math.max(0, targetEndTime - now);
 
       if (remainingMs <= 0) {
+        const handledNatively = NotificationService.consumeNativeCompletion(targetEndTime);
         NotificationService.cancelOngoing();
 
         const currentBlock = activeBlocks[currentBlockIndex];
@@ -517,10 +507,12 @@ export const useTimerStore = create<TimerState>((set, get) => {
           // Entire cycle is finished!
           const focusCount = activeBlocks.filter((b) => b.type === 'focus').length;
           HapticService.celebration();
-          AudioFeedbackService.playCycleCompleteSound();
+          if (!handledNatively) {
+            AudioFeedbackService.playCycleCompleteSound();
 
-          if (plan.notifyOnEnd) {
-            NotificationService.showCycleCompletionAlarm(focusCount);
+            if (plan.notifyOnEnd) {
+              NotificationService.showCycleCompletionAlarm(focusCount);
+            }
           }
 
           set({
@@ -534,15 +526,17 @@ export const useTimerStore = create<TimerState>((set, get) => {
           persist();
         } else {
           HapticService.stageComplete();
-          AudioFeedbackService.playStageCompleteSound(currentBlock?.type);
-
           const nextBlock = activeBlocks[nextIndex] || activeBlocks[0];
           const durationMs = (nextBlock?.minutes || 25) * 60 * 1000;
 
-          if (plan.notifyOnEnd) {
-            const currentLabel = currentBlock?.type === 'focus' ? 'Focus Session' : currentBlock?.type === 'long' ? 'Long Break' : 'Break';
-            const nextLabel = nextBlock?.type === 'focus' ? 'Focus Session' : nextBlock?.type === 'long' ? 'Long Break' : 'Break';
-            NotificationService.showCompletionAlarm(currentBlock?.type || 'focus', currentLabel, nextLabel);
+          if (!handledNatively) {
+            AudioFeedbackService.playStageCompleteSound(currentBlock?.type);
+
+            if (plan.notifyOnEnd) {
+              const currentLabel = currentBlock?.type === 'focus' ? 'Focus Session' : currentBlock?.type === 'long' ? 'Long Break' : 'Break';
+              const nextLabel = nextBlock?.type === 'focus' ? 'Focus Session' : nextBlock?.type === 'long' ? 'Long Break' : 'Break';
+              NotificationService.showCompletionAlarm(currentBlock?.type || 'focus', currentLabel, nextLabel);
+            }
           }
 
           set({
